@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI 루틴 코치 - 식단 분석</title>
+    <style>
+        /* main.html의 CSS를 복사하거나, 실제 프로젝트에서는 별도의 style.css 파일을 연결해야 합니다. */
+        body { font-family: Arial, sans-serif; margin: 0; padding: 0; background-color: #f4f4f9; }
+        .container { padding: 20px; }
+        .header { background-color: #4CAF50; color: white; padding: 15px; border-radius: 8px; text-align: center; margin-bottom: 20px; }
+        .header h1 { font-size: 20px; margin: 0; font-weight: bold; }
+        .panel { background-color: white; padding: 20px; border-radius: 8px; margin-bottom: 20px; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05); }
+        .panel-title { font-size: 18px; font-weight: bold; margin-bottom: 15px; color: #333; }
+        .back-button { 
+            display: inline-block; padding: 10px 15px; background-color: #555; color: white; 
+            text-decoration: none; border-radius: 5px; margin-bottom: 20px; 
+        }
+        .upload-area {
+            border: 2px dashed #ccc; padding: 40px; text-align: center; 
+            cursor: pointer; margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <a href="main.html" class="back-button">← 메인으로 돌아가기</a>
+
+        <div class="header">
+            <h1>🍽️ 식단 분석 및 AI 코치</h1>
+        </div>
+
+        <div class="panel">
+            <div class="panel-title">사진 업로드</div>
+            <div class="upload-area">
+                <input type="file" id="meal-photo" accept="image/*" style="display: none;">
+                <label for="meal-photo" style="cursor: pointer;">
+                    <p style="font-size: 16px; color: #999;">여기를 클릭하여 식사 사진을 업로드하세요.</p>
+                </label>
+            </div>
+            <button style="display: block; width: 100%; padding: 12px; background-color: #ff9800; color: white; border: none; border-radius: 6px; font-size: 16px;">AI 분석 시작</button>
+        </div>
+
+        <div class="panel">
+            <div class="panel-title">AI 분석 결과</div>
+            <p>사진을 업로드하면 여기에 분석 결과가 표시됩니다.</p>
+            <ul>
+                <li>칼로리: --- kcal</li>
+                <li>주요 성분: ---</li>
+                <li>AI 코치 피드백: ---</li>
+            </ul>
+        </div>
+
+    </div>
+<script src="auth.js"></script> 
+<script>
+    document.addEventListener('DOMContentLoaded', enforceLogin);
+</script>
+</head>
+
+<body>
+</body>
+</html>

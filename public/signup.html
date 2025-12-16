@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>루틴코치 회원가입</title>
+    <style>
+        /* CSS 스타일 시작 */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f0f8ff 0%, #e6e6fa 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        form {
+            background-color: #ffffff;
+            padding: 35px 45px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+            width: 100%;
+            max-width: 450px;
+            margin-top: 20px;
+            border: 1px solid #ddd;
+        }
+
+        h1 {
+            text-align: center;
+            color: #4a69bd;
+            font-size: 2.2em;
+            font-weight: 700;
+            line-height: 1.3;
+            margin-bottom: 0;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: #333;
+            font-size: 0.95em;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="password"],
+        select {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 18px;
+            border: 1px solid #ced4da;
+            border-radius: 8px;
+            box-sizing: border-box;
+            font-size: 16px;
+            transition: border-color 0.3s, box-shadow 0.3s;
+            background-color: #f8f9fa;
+        }
+
+        input:focus,
+        select:focus {
+            border-color: #5cb874;
+            outline: none;
+            box-shadow: 0 0 8px rgba(92, 184, 116, 0.3);
+            background-color: #ffffff;
+        }
+
+        select {
+            appearance: none;
+            padding-right: 30px;
+            background-image: url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%22292.4%22%3E%3Cpath%20fill%3D%22%23000000%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-6.5%200-12.3%203.4-15.5%208.9A19.2%2019.2%200%200%200%20.1%2090.8L130%20228.3c4.7%204.7%2011%207.6%2017.6%207.6s12.9-2.9%2017.6-7.6L292.3%2090.8a19.2%2019.2%200%200%200-.1-21.4z%22%2F%3E%3C%2Fsvg%3E');
+            background-repeat: no-repeat;
+            background-position: right 10px center;
+            background-size: 12px;
+        }
+
+        /* 체크박스 레이아웃 조정 */
+        input[type="checkbox"] {
+            width: auto;
+            margin-right: 5px;
+            vertical-align: middle;
+            transform: scale(1.3);
+            margin-left: 5px;
+        }
+
+        form label[for="agree_terms"] {
+            display: inline;
+            font-weight: normal;
+            color: #333;
+            margin-right: 20px;
+            vertical-align: middle; 
+        }
+
+        form > select[name="sex"] {
+            display: inline-block;
+            width: 150px;
+            margin-left: 10px;
+            vertical-align: middle;
+        }
+
+        form input[type="checkbox"] + label + select {
+            margin-bottom: 25px; 
+        }
+
+        button[type="submit"] {
+            background-color: #4CAF50;
+            color: white;
+            padding: 15px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.1em;
+            font-weight: bold;
+            width: 100%;
+            margin-top: 10px;
+            transition: background-color 0.3s ease, transform 0.1s;
+            letter-spacing: 1px;
+        }
+
+        button[type="submit"]:hover {
+            background-color: #45a049;
+        }
+
+        button[type="submit"]:active {
+            transform: translateY(1px);
+        }
+
+        p {
+            text-align: center;
+            margin-top: 25px;
+            font-size: 0.9em;
+            color: #6c757d;
+        }
+
+        .login-link {
+            color: #007bff;
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+
+        .login-link:hover {
+            color: #0056b3;
+            text-decoration: underline;
+        }
+        /* CSS 스타일 끝 */
+    </style>
+</head>
+<body>
+    <h1>루틴코치 <br>회원가입 페이지</h1>
+    <form id="signupForm" action="/signup" method="post">
+        <label for="username">이름:</label>
+        <!-- name="user" 대신 name="username"을 사용했습니다. 서버 코드에서 user로 별칭을 지정하고 있으니 일관성 있게 username 사용 -->
+        <input type="text" id="username" name="username" required><br><br>
+
+        <label for="email">이메일:</label>
+        <input type="email" id="email" name="email" required><br><br>
+
+        <label for="password">비밀번호:</label>
+        <input type="password" id="password" name="password" required><br><br>
+        
+        <!-- 약관 동의 체크박스에 name="terms_agreed"와 value="Y" 추가 -->
+        <input type="checkbox" id="agree_terms" name="terms_agreed" value="Y">
+        <label for="agree_terms" style="display: inline;">필수 약관 동의</label>
+        
+        <!-- 성별 선택 박스 -->
+        <select name="sex">
+            <option value="1">여자</option>
+            <option value="2">남자</option>
+        </select>
+
+        <button type="submit">가입하기</button>
+
+        <p>
+            이미 계정이 있나요? <a href="http://localhost:3001/login" class="login-link">로그인</a>
+        </p>
+    </form>
+    
+    <script>
+        // JavaScript 유효성 검사 및 회원가입 로직
+        document.addEventListener('DOMContentLoaded', () => {
+            const form = document.getElementById('signupForm');
+            const termsCheckbox = document.getElementById('agree_terms');
+
+            form.addEventListener('submit', async function(e) {
+                e.preventDefault(); // 기본 폼 제출 방지
+                
+                // 약관 동의 체크박스가 체크되지 않았다면
+                if (!termsCheckbox.checked) {
+                    alert('회원가입 약관에 동의하셔야 가입할 수 있습니다.');
+                    termsCheckbox.focus();
+                    return;
+                }
+
+                // 폼 데이터 수집
+                const formData = {
+                    name: document.getElementById('username').value,
+                    email: document.getElementById('email').value,
+                    password: document.getElementById('password').value,
+                    gender: document.querySelector('select[name="sex"]').value
+                };
+
+                try {
+                    console.log('회원가입 데이터:', formData);
+                    
+                    // API 호출
+                    const response = await fetch('http://localhost:3000/api/signup', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify(formData)
+                    });
+
+                    console.log('응답 상태:', response.status);
+                    
+                    const data = await response.json();
+                    console.log('응답 데이터:', data);
+
+                    if (response.ok && data.success) {
+                        // 토큰과 사용자 정보 저장 (자동 로그인)
+                        localStorage.setItem('token', data.token);
+                        localStorage.setItem('user', JSON.stringify(data.user));
+                        localStorage.setItem('isLoggedIn', 'true');
+                        
+                        alert('회원가입이 완료되었습니다! 건강 설문조사를 진행합니다.');
+                        
+                        // React 앱의 설문조사 페이지로 이동
+                        window.location.href = 'http://localhost:3001/survey';
+                    } else {
+                        alert('회원가입 실패: ' + (data.message || '알 수 없는 오류'));
+                    }
+                } catch (error) {
+                    console.error('회원가입 오류 상세:', error);
+                    alert('회원가입 중 오류가 발생했습니다: ' + error.message);
+                }
+            });
+        });
+    </script>
+</body>
+</html>

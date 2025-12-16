@@ -1,0 +1,405 @@
+.meal-container {
+  max-width: 500px;
+  margin: 0 auto;
+  padding: 20px;
+  padding-bottom: 40px;
+}
+
+/* 뒤로가기 버튼 */
+.back-button {
+  display: inline-block;
+  padding: 10px 15px;
+  background-color: #555;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-bottom: 20px;
+  font-size: 14px;
+  transition: background-color 0.3s;
+}
+
+.back-button:hover {
+  background-color: #333;
+}
+
+/* 헤더 */
+.meal-header {
+  background: linear-gradient(135deg, #ff9800 0%, #f57c00 100%);
+  color: white;
+  padding: 20px;
+  border-radius: 12px;
+  text-align: center;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 12px rgba(255, 152, 0, 0.3);
+}
+
+.meal-header h1 {
+  font-size: 22px;
+  margin: 0;
+  font-weight: bold;
+}
+
+/* 업로드 패널 */
+.upload-panel {
+  margin-bottom: 20px;
+}
+
+/* 식사 타입 선택 */
+.meal-type-selector {
+  margin-bottom: 15px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.meal-type-selector label {
+  font-weight: 600;
+  color: #333;
+}
+
+.meal-type-selector select {
+  padding: 8px 12px;
+  border: 2px solid #e0e0e0;
+  border-radius: 6px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: border-color 0.3s;
+}
+
+.meal-type-selector select:focus {
+  outline: none;
+  border-color: #ff9800;
+}
+
+/* 면책 조항 박스 */
+.disclaimer-box {
+  background-color: #fff3e0;
+  border-left: 4px solid #ff9800;
+  padding: 12px;
+  margin-bottom: 20px;
+  border-radius: 4px;
+  font-size: 13px;
+  color: #e65100;
+  line-height: 1.5;
+}
+
+/* 칼로리 범위 */
+.calorie-range {
+  text-align: center;
+  font-size: 14px;
+  color: #666;
+  margin-top: 8px;
+}
+
+/* 신뢰도 배지 */
+.confidence-badge {
+  display: inline-block;
+  padding: 6px 12px;
+  background-color: #e3f2fd;
+  border-radius: 20px;
+  font-size: 12px;
+  color: #1976d2;
+  margin-top: 10px;
+  font-weight: 600;
+}
+
+.upload-area {
+  border: 3px dashed #ddd;
+  padding: 60px 20px;
+  text-align: center;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s;
+  background-color: #fafafa;
+  margin-bottom: 15px;
+}
+
+.upload-area:hover {
+  border-color: #ff9800;
+  background-color: #fff3e0;
+}
+
+.upload-label {
+  cursor: pointer;
+}
+
+.upload-icon {
+  font-size: 64px;
+  margin-bottom: 15px;
+}
+
+.upload-area p {
+  margin: 5px 0;
+  color: #666;
+  font-size: 16px;
+}
+
+.upload-hint {
+  font-size: 12px !important;
+  color: #999 !important;
+}
+
+/* 미리보기 영역 */
+.preview-area {
+  text-align: center;
+  margin-bottom: 15px;
+}
+
+.preview-image {
+  max-width: 100%;
+  max-height: 300px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  margin-bottom: 15px;
+}
+
+.reset-image-btn {
+  padding: 10px 20px;
+  background-color: #f44336;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background-color 0.3s;
+}
+
+.reset-image-btn:hover {
+  background-color: #d32f2f;
+}
+
+/* 분석 버튼 */
+.analyze-btn {
+  width: 100%;
+  padding: 15px;
+  background: linear-gradient(135deg, #ff9800 0%, #f57c00 100%);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 18px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.analyze-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(255, 152, 0, 0.3);
+}
+
+.analyze-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* 분석 결과 패널 */
+.analysis-panel {
+  background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+  margin-bottom: 20px;
+}
+
+.calorie-info {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.calorie-main {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 20px;
+  background-color: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.calorie-value {
+  font-size: 56px;
+  font-weight: bold;
+  color: #ff9800;
+}
+
+.calorie-unit {
+  font-size: 24px;
+  color: #666;
+}
+
+/* 영양 성분 그리드 */
+.nutrition-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.nutrition-item {
+  text-align: center;
+  padding: 15px;
+  background-color: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+.nutrition-label {
+  font-size: 12px;
+  color: #666;
+  margin-bottom: 8px;
+}
+
+.nutrition-value {
+  font-size: 24px;
+  font-weight: bold;
+  color: #4CAF50;
+}
+
+/* 인식된 음식 */
+.detected-foods {
+  background-color: white;
+  padding: 20px;
+  border-radius: 8px;
+}
+
+.detected-foods h3 {
+  font-size: 16px;
+  color: #333;
+  margin: 0 0 15px 0;
+}
+
+.detected-foods ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.detected-foods li {
+  padding: 8px 0;
+  color: #555;
+  font-size: 14px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.detected-foods li:last-child {
+  border-bottom: none;
+}
+
+/* AI 피드백 패널 */
+.ai-feedback-panel {
+  background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%);
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.ai-avatar {
+  font-size: 48px;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+
+.ai-feedback {
+  flex: 1;
+}
+
+.ai-feedback h3 {
+  font-size: 16px;
+  color: #ff9800;
+  margin: 0 0 10px 0;
+}
+
+.ai-feedback p {
+  margin: 0;
+  line-height: 1.6;
+  color: #333;
+  font-size: 14px;
+}
+
+/* 저장 버튼 */
+.save-btn {
+  width: 100%;
+  padding: 15px;
+  background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 18px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+  margin-bottom: 20px;
+}
+
+.save-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(76, 175, 80, 0.3);
+}
+
+/* 식단 기록 */
+.meal-history {
+  margin-top: 20px;
+}
+
+.meal-record {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.meal-time {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 15px;
+  background-color: #f9f9f9;
+  border-radius: 8px;
+  transition: background-color 0.3s;
+}
+
+.meal-time:hover {
+  background-color: #f0f0f0;
+}
+
+.meal-time.empty {
+  opacity: 0.5;
+}
+
+.meal-icon {
+  font-size: 32px;
+}
+
+.meal-info {
+  flex: 1;
+}
+
+.meal-name {
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 4px;
+}
+
+.meal-cal {
+  font-size: 14px;
+  color: #ff9800;
+  font-weight: 600;
+}
+
+/* 반응형 */
+@media (max-width: 480px) {
+  .meal-container {
+    padding: 15px;
+  }
+
+  .nutrition-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+
+  .calorie-value {
+    font-size: 48px;
+  }
+}

@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GPS 이동 루틴 (독립 실행)</title>
+    <style>
+        /* (메인 페이지의 CSS 스타일을 재사용합니다.) */
+        body { font-family: Arial, sans-serif; margin: 0; padding: 0; background-color: #f4f4f9; }
+        .container { padding: 20px; max-width: 500px; margin: auto; }
+        .header { background-color: #4CAF50; color: white; padding: 15px; border-radius: 8px; text-align: center; margin-bottom: 20px; }
+        .header h1 { font-size: 20px; margin: 0; font-weight: bold; }
+        
+        .panel { background-color: white; padding: 20px; border-radius: 8px; margin-bottom: 20px; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05); }
+        .panel-title { font-size: 18px; font-weight: bold; margin-bottom: 15px; color: #007bff; border-bottom: 1px solid #eee; padding-bottom: 5px; }
+        
+        .mission-display { text-align: center; margin-bottom: 20px; }
+        .mission-display h3 { color: #f44336; font-size: 24px; margin-bottom: 5px; }
+        .distance-value { font-size: 48px; font-weight: bold; color: #007bff; }
+        .status-message { color: #4CAF50; font-weight: bold; margin-top: 10px; }
+        
+        .action-button { display: block; width: 100%; padding: 12px; margin-top: 10px; border: none; border-radius: 6px; font-size: 16px; cursor: pointer; text-align: center; text-decoration: none; box-sizing: border-box; }
+        .start-btn { background-color: #4CAF50; color: white; }
+        .check-btn { background-color: #007bff; color: white; }
+        .record-btn { background-color: #ff9800; color: white; margin-top: 20px; display: none; }
+        
+        /* 독립 실행용 로그인 상태 표시 */
+        #login-status-bar { 
+            background-color: #e8f5e9; 
+            padding: 10px; 
+            border-radius: 6px; 
+            margin-bottom: 20px;
+            font-weight: bold;
+            color: #4CAF50;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="header">
+            <h1>GPS 이동 루틴 미션</h1>
+        </div>
+
+        <div id="login-status-bar">
+            로그인 상태: **테스트 사용자** (독립 실행 모드)
+        </div>
+        
+        <div class="panel">
+            <div class="panel-title">🚩 오늘 목표: **1.5 km 이동하기**</div>
+            <p style="font-size: 14px;">"미션 시작" 버튼을 누른 후, 목표 지점까지 이동하여 "위치 확인" 버튼을 누르세요.</p>
+
+            <div class="mission-display">
+                <p>현재까지 이동 거리 (측정 중):</p>
+                <div class="distance-value" id="current-distance">0.00</div>
+                <p>km</p>
+                <p class="status-message" id="status-msg">미션 시작 전</p>
+            </div>
+
+            <button class="action-button start-btn" id="start-mission-btn" onclick="startMission()">미션 시작 및 출발점 기록</button>
+            <button class="action-button check-btn" id="check-location-btn" style="display: none;" onclick="checkLocation()">현재 위치 확인 및 거리 계산</button>
+        </div>
+        
+        <div class="panel" id="complete-panel" style="display: none;">
+            <div class="panel-title">🎉 미션 완료</div>
+            <p>축하합니다! 목표 거리를 달성하셨습니다. 포인트를 획득하세요.</p>
+            <a href="#" class="action-button record-btn" onclick="recordMission()">미션 완료 기록 및 포인트 획득</a>
+        </div>
+
+        <div style="padding: 10px; background-color: #fff3e0; border-left: 5px solid #ff9800; font-size: 12px;">
+            **주의:** 이 기능은 브라우저의 **GPS 기능(위치 정보)**을 사용하며, 브라우저에서 위치 정보 접근을 허용해야 작동합니다.
+        </div>
+    </div>
+
+    <script>
+        // ====== 로그인 체크 로직을 제거하고, 바로 실행되도록 합니다. ======
+        // (getLoggedInUser 등의 함수가 필요 없으므로 제거했습니다.)
+        
+        const TARGET_DISTANCE_KM = 1.5; // 목표 이동 거리 (1.5 km)
+        let startLatitude = null;
+        let startLongitude = null;
+        let isMissionActive = false;
+        
+        const distanceDisplay = document.getElementById('current-distance');
+        const statusMsg = document.getElementById('status-msg');
+        const startBtn = document.getElementById('start-mission-btn');
+        const checkBtn = document.getElementById('check-location-btn');
+        const completePanel = document.getElementById('complete-panel');
+        
+        /**
+         * Haversine 공식을 사용하여 두 위경도 사이의 거리를 계산 (km 단위)
+         * @param {number} lat1 시작 위도
+         * @param {number} lon1 시작 경도
+         * @param {number} lat2 도착 위도
+         * @param {number} lon2 도착 경도
+         * @returns {number} 거리 (km)
+         */
+        function calculateDistance(lat1, lon1, lat2, lon2) {
+            const R = 6371; // 지구 반경 (km)
+            const dLat = (lat2 - lat1) * (Math.PI / 180);
+            const dLon = (lon2 - lon1) * (Math.PI / 180);
+            
+            const a = 
+                Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+                Math.cos(lat1 * (Math.PI / 180)) * Math.cos(lat2 * (Math.PI / 180)) * Math.sin(dLon / 2) * Math.sin(dLon / 2);
+            
+            const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+            return R * c; // km 단위 거리
+        }
+
+        /**
+         * 미션 시작: 현재 위치를 출발점으로 기록
+         */
+        function startMission() {
+            if (!navigator.geolocation) {
+                statusMsg.textContent = '❌ 오류: 브라우저가 GPS를 지원하지 않습니다.';
+                return;
+            }
+
+            statusMsg.textContent = '위치 정보를 가져오는 중...';
+            
+            navigator.geolocation.getCurrentPosition(
+                (position) => {
+                    startLatitude = position.coords.latitude;
+                    startLongitude = position.coords.longitude;
+                    isMissionActive = true;
+
+                    statusMsg.textContent = `✅ 출발점 기록 완료! 위도: ${startLatitude.toFixed(4)}, 경도: ${startLongitude.toFixed(4)}`;
+                    startBtn.style.display = 'none';
+                    checkBtn.style.display = 'block';
+                    distanceDisplay.textContent = '0.00';
+                    completePanel.style.display = 'none';
+                    alert("미션 시작! 이제 1.5km 이동 후 '현재 위치 확인'을 누르세요. (브라우저 위치 권한 허용 필요)");
+                },
+                (error) => {
+                    statusMsg.textContent = `❌ GPS 오류: ${error.message}. 위치 정보 접근을 허용했는지 확인해주세요.`;
+                }
+            );
+        }
+
+        /**
+         * 현재 위치 확인: 출발점과의 거리를 계산
+         */
+        function checkLocation() {
+            if (!isMissionActive) {
+                alert("먼저 '미션 시작' 버튼을 눌러주세요.");
+                return;
+            }
+
+            statusMsg.textContent = '현재 위치 확인 및 거리 계산 중...';
+            
+            // 실제 GPS 위치 요청
+            navigator.geolocation.getCurrentPosition(
+                (position) => {
+                    const endLatitude = position.coords.latitude;
+                    const endLongitude = position.coords.longitude;
+                    
+                    const currentDistance = calculateDistance(startLatitude, startLongitude, endLatitude, endLongitude);
+                    processDistanceResult(currentDistance);
+                },
+                (error) => {
+                    statusMsg.textContent = `❌ GPS 오류: ${error.message}`;
+                }
+            );
+        }
+
+        /**
+         * 거리 계산 결과를 처리하고 UI를 업데이트
+         */
+        function processDistanceResult(currentDistance) {
+            distanceDisplay.textContent = currentDistance.toFixed(2);
+            
+            if (currentDistance >= TARGET_DISTANCE_KM) {
+                statusMsg.textContent = `🎉 미션 성공! ${currentDistance.toFixed(2)}km 달성!`;
+                checkBtn.style.display = 'none';
+                completePanel.style.display = 'block';
+                isMissionActive = false;
+                alert(`목표 달성! ${TARGET_DISTANCE_KM}km 이상 이동했습니다.`);
+            } else {
+                statusMsg.textContent = `진행 중... 목표 ${TARGET_DISTANCE_KM}km까지 ${(TARGET_DISTANCE_KM - currentDistance).toFixed(2)}km 남았습니다.`;
+                // alert("아직 목표 거리에 도달하지 못했습니다. 더 이동해 주세요."); // 계속 알림이 뜨는 것을 방지하기 위해 주석 처리
+            }
+        }
+
+        /**
+         * 미션 완료 기록 (Mock)
+         */
+        function recordMission() {
+            alert('미션 완료 기록 및 포인트 획득 시뮬레이션이 실행됩니다.');
+            // 실제 페이지 이동 로직 (index.html이 없으므로 주석 처리)
+            // window.location.href = 'index.html'; 
+            startBtn.style.display = 'block'; // 테스트를 위해 다시 미션 시작 버튼 표시
+            completePanel.style.display = 'none';
+            statusMsg.textContent = '미션 기록 완료. 다시 시작하려면 "미션 시작"을 누르세요.';
+        }
+    </script>
+</body>
+</html>

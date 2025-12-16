@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>생활습관병 위험도 설문조사</title>
+    <style>
+        body { 
+            font-family: 'Malgun Gothic', sans-serif; margin: 0; padding: 20px; 
+            background-color: #f4f4f9; color: #333; max-width: 600px;
+            margin: 20px auto; border-radius: 10px; background-color: white;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        h2 { text-align: center; color: #4CAF50; margin-bottom: 25px; }
+        .question { margin-bottom: 20px; padding: 15px; border: 1px solid #ddd; border-radius: 8px; background-color: #f9f9f9; }
+        .question label { display: block; font-weight: bold; margin-bottom: 10px; font-size: 1.1em; }
+        #submitBtn {
+            display: block; width: 100%; padding: 15px; background-color: #2196F3;
+            color: white; border: none; border-radius: 8px; font-size: 1.2em;
+            cursor: pointer; transition: background-color 0.3s;
+        }
+        #submitBtn:hover { background-color: #1e87db; }
+
+        /* 결과 패널 스타일 */
+        #resultPanel {
+            margin-top: 30px; padding: 20px; border-radius: 10px;
+            text-align: center; font-size: 1.3em; font-weight: bold;
+            display: none;
+        }
+        .risk-danger { background-color: #f44336; color: white; } /* 위험 (빨강) */
+        .risk-warning { background-color: #ffc107; color: #333; } /* 주의 (노랑) */
+        .risk-safe { background-color: #4CAF50; color: white; } /* 안전 (초록) */
+        .next-btn { margin-top: 20px; padding: 10px 20px; background-color: #4CAF50; color: white; border: none; border-radius: 5px; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+    <h2>🧠 AI 기반 생활습관병 위험도 설문</h2>
+
+    <form id="surveyForm">
+        <div class="question">
+            <label>1. 주 3회 이상 가공육 또는 패스트푸드를 섭취하십니까? (식습관)</label>
+            <input type="radio" name="q1" value="3" required> 예
+            <input type="radio" name="q1" value="1"> 아니오
+        </div>
+
+        <div class="question">
+            <label>2. 주 5일 이상 하루 30분 미만으로 신체 활동을 합니까? (운동 부족)</label>
+            <input type="radio" name="q2" value="3" required> 예
+            <input type="radio" name="q2" value="1"> 아니오
+        </div>
+
+        <div class="question">
+            <label>3. 하루 평균 6시간 미만으로 수면을 취하거나 스트레스 해소가 어렵습니까? (수면/스트레스)</label>
+            <input type="radio" name="q3" value="2" required> 예
+            <input type="radio" name="q3" value="1"> 아니오
+        </div>
+
+        <div class="question">
+            <label>4. 일주일에 3회 이상 음주를 하거나 흡연을 합니까? (생활 습관)</label>
+            <input type="radio" name="q4" value="4" required> 예
+            <input type="radio" name="q4" value="1"> 아니오
+        </div>
+
+        <div class="question">
+            <label>5. 직계 가족 중 고혈압, 당뇨, 심장 질환 병력이 있습니까? (유전/가족력)</label>
+            <input type="radio" name="q5" value="2" required> 예
+            <input type="q5" value="1"> 아니오
+        </div>
+
+        <button type="submit" id="submitBtn">AI 위험도 분석 시작</button>
+    </form>
+
+    <div id="resultPanel">
+        <p id="resultText"></p>
+        <button id="nextBtn" class="next-btn" onclick="goToMainPage()">메인 루틴 코치 시작</button>
+    </div>
+
+    <script>
+        const API_BASE_URL = 'https://api.routinecoach.com/v1'; 
+        const form = document.getElementById('surveyForm');
+        const resultPanel = document.getElementById('resultPanel');
+        const resultText = document.getElementById('resultText');
+        const nextBtn = document.getElementById('nextBtn');
+        
+        form.addEventListener('submit', function(event) {
+            event.preventDefault();
+            
+            const answers = {};
+            for (let i = 1; i <= 5; i++) {
+                const selected = document.querySelector(`input[name="q${i}"]:checked`);
+                if (selected) {
+                    answers[`q${i}`] = parseInt(selected.value);
+                }
+            }
+            
+            analyzeRiskWithAI(answers);
+        });
+
+        async function analyzeRiskWithAI(answers) {
+            resultPanel.className = '';
+            resultText.textContent = '🧠 AI가 위험도를 분석 중입니다...';
+            resultPanel.style.display = 'block';
+            form.style.display = 'none';
+
+            // --- AI 분석 시뮬레이션 ---
+            // 점수를 합산하여 위험도를 판단 (총점: 5~15)
+            const totalScore = Object.values(answers).reduce((sum, score) => sum + score, 0);
+            
+            let riskLevel, healthMode, recommendation;
+
+            if (totalScore >= 12) {
+                riskLevel = '위험'; 
+                healthMode = '고위험'; // 루틴 코치 앱에서 가장 강한 관리 모드
+                recommendation = "생활습관병 위험도가 높습니다. AI 코치가 강도 높은 맞춤 관리를 시작합니다.";
+                resultPanel.classList.add('risk-danger');
+            } else if (totalScore >= 8) {
+                riskLevel = '주의';
+                healthMode = '주의관리'; // 중간 단계 관리 모드
+                recommendation = "습관 개선이 필요합니다. AI 코치가 점진적 루틴을 추천합니다.";
+                resultPanel.classList.add('risk-warning');
+            } else {
+                riskLevel = '안전';
+                healthMode = '일반'; // 일반 건강 관리 모드
+                recommendation = "양호한 습관을 유지 중입니다. 건강 유지를 위한 초단기 루틴을 제공합니다.";
+                resultPanel.classList.add('risk-safe');
+            }
+
+            setTimeout(() => {
+                resultText.innerHTML = 
+                    `**AI 분석 결과: <span style="font-size:1.5em;">${riskLevel}</span> 단계**<br>
+                    ${recommendation}<br>
+                    (적용 모드: **${healthMode}**)`;
+                
+                // 메인 페이지로 healthMode 전달 준비 (쿼리 파라미터 사용)
+                nextBtn.dataset.healthMode = healthMode;
+            }, 2000);
+        }
+        
+        function goToMainPage() {
+            const mode = nextBtn.dataset.healthMode || '일반';
+            // 메인 페이지로 이동하면서 AI가 결정한 healthMode를 URL 파라미터로 전달
+            window.location.href = `index.html?mode=${mode}`;
+        }
+    </script>
+</body>
+</html>

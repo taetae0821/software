@@ -1,0 +1,409 @@
+/* main.html의 스타일과 동일 */
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  background-color: #f4f4f9;
+}
+
+.main-container {
+  padding: 20px;
+  max-width: 500px;
+  margin: auto;
+}
+
+/* 1. 헤더 스타일 */
+.main-header {
+  background-color: #4CAF50;
+  color: white;
+  padding: 15px;
+  border-radius: 8px;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.main-header h1 {
+  font-size: 20px;
+  margin: 0;
+  font-weight: bold;
+}
+
+/* GPS 팝업 */
+.gps-popup-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.gps-popup {
+  background: white;
+  padding: 30px;
+  border-radius: 16px;
+  max-width: 400px;
+  margin: 20px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+  text-align: center;
+}
+
+.gps-popup h2 {
+  font-size: 22px;
+  margin-bottom: 15px;
+  color: #333;
+}
+
+.gps-popup p {
+  font-size: 16px;
+  color: #666;
+  margin-bottom: 10px;
+  line-height: 1.6;
+}
+
+.gps-buttons {
+  display: flex;
+  gap: 10px;
+  margin-top: 25px;
+}
+
+.gps-allow-btn,
+.gps-deny-btn {
+  flex: 1;
+  padding: 15px;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.gps-allow-btn {
+  background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+  color: white;
+}
+
+.gps-allow-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 12px rgba(76, 175, 80, 0.4);
+}
+
+.gps-deny-btn {
+  background: linear-gradient(135deg, #f44336 0%, #d32f2f 100%);
+  color: white;
+}
+
+.gps-deny-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 12px rgba(244, 67, 54, 0.4);
+}
+
+/* 시간 표시 */
+.time-display {
+  text-align: center;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+}
+
+.current-time {
+  font-size: 32px;
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+
+.current-date {
+  font-size: 14px;
+  opacity: 0.9;
+}
+
+/* 패널 공통 스타일 */
+.panel {
+  background-color: white;
+  padding: 20px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.panel:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+.gps-warning {
+  background: #fff3cd;
+  color: #856404;
+  padding: 10px;
+  border-radius: 8px;
+  margin: 10px 0;
+  font-size: 14px;
+  border: 1px solid #ffeeba;
+}
+
+.panel-title {
+  font-size: 18px;
+  font-weight: bold;
+  margin-bottom: 15px;
+  color: #333;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* 날씨 패널 */
+.weather-panel {
+  background: linear-gradient(135deg, #87CEEB 0%, #4682B4 100%);
+  color: white;
+}
+
+.weather-info {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 12px;
+}
+
+.weather-icon {
+  font-size: 48px;
+}
+
+.weather-temp {
+  font-size: 32px;
+  font-weight: bold;
+}
+
+.weather-condition {
+  font-size: 16px;
+  opacity: 0.9;
+}
+
+.weather-advice {
+  background-color: rgba(255, 255, 255, 0.2);
+  padding: 10px;
+  border-radius: 8px;
+  text-align: center;
+}
+
+/* 걸음 수 패널 */
+.step-panel {
+  background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+  text-align: center;
+}
+
+.step-count {
+  font-size: 56px;
+  font-weight: bold;
+  color: #4CAF50;
+  margin: 15px 0 5px 0;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.step-label {
+  font-size: 16px;
+  color: #666;
+  margin-bottom: 20px;
+}
+
+.step-goal {
+  margin: 20px 0;
+}
+
+.step-progress {
+  background-color: #e0e0e0;
+  height: 12px;
+  border-radius: 6px;
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+
+.step-progress-bar {
+  background: linear-gradient(90deg, #4CAF50 0%, #45a049 100%);
+  height: 100%;
+  border-radius: 6px;
+  transition: width 0.5s ease;
+}
+
+.step-goal-text {
+  font-size: 14px;
+  color: #666;
+}
+
+.point-display {
+  background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+  color: white;
+  padding: 12px;
+  border-radius: 8px;
+  font-weight: bold;
+  font-size: 16px;
+  margin-top: 15px;
+  box-shadow: 0 2px 8px rgba(76, 175, 80, 0.3);
+}
+
+/* 루틴 패널 */
+.routine-list {
+  margin-bottom: 15px;
+}
+
+.routine-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  background-color: #f9f9f9;
+  border-radius: 8px;
+  margin-bottom: 10px;
+  transition: all 0.3s;
+}
+
+.routine-item:hover {
+  background-color: #f0f0f0;
+}
+
+.routine-item.completed {
+  opacity: 0.6;
+  text-decoration: line-through;
+}
+
+.routine-checkbox {
+  font-size: 24px;
+}
+
+.routine-info {
+  flex: 1;
+}
+
+.routine-name {
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 4px;
+}
+
+.routine-time {
+  font-size: 12px;
+  color: #999;
+}
+
+/* 식단 패널 */
+.meal-summary {
+  display: flex;
+  justify-content: space-around;
+  margin-bottom: 15px;
+  padding: 15px;
+  background-color: #fff3e0;
+  border-radius: 8px;
+}
+
+.meal-stat {
+  text-align: center;
+}
+
+.meal-stat-label {
+  font-size: 12px;
+  color: #666;
+  margin-bottom: 5px;
+}
+
+.meal-stat-value {
+  font-size: 24px;
+  font-weight: bold;
+  color: #ff9800;
+}
+
+.meal-stat-unit {
+  font-size: 12px;
+  color: #999;
+}
+
+/* AI 조언 패널 */
+.ai-advice-panel {
+  background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%);
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+}
+
+.ai-avatar {
+  font-size: 40px;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+
+.ai-message {
+  flex: 1;
+}
+
+.ai-message p {
+  margin: 0 0 8px 0;
+  line-height: 1.5;
+  color: #333;
+}
+
+.ai-message strong {
+  color: #ff9800;
+  font-size: 16px;
+}
+
+/* 버튼 */
+.action-button {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.action-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.action-button:active {
+  transform: translateY(0);
+}
+
+.start-routine {
+  background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+  color: white;
+}
+
+.upload-meal {
+  background: linear-gradient(135deg, #ff9800 0%, #f57c00 100%);
+  color: white;
+}
+
+/* 반응형 */
+@media (max-width: 480px) {
+  .main-container {
+    padding: 15px;
+  }
+
+  .main-header h1 {
+    font-size: 20px;
+  }
+
+  .step-count {
+    font-size: 48px;
+  }
+
+  .meal-summary {
+    flex-direction: column;
+    gap: 15px;
+  }
+}

@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI 루틴 코치 - 루틴 시작</title>
+    <style>
+        /* (CSS 코드는 이전과 동일합니다.) */
+        body { font-family: Arial, sans-serif; margin: 0; padding: 0; background-color: #f4f4f9; }
+        .container { padding: 20px; }
+        .header { background-color: #4CAF50; color: white; padding: 15px; border-radius: 8px; text-align: center; margin-bottom: 20px; }
+        .header h1 { font-size: 20px; margin: 0; font-weight: bold; }
+        .panel { background-color: white; padding: 20px; border-radius: 8px; margin-bottom: 20px; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05); }
+        .panel-title { font-size: 18px; font-weight: bold; margin-bottom: 15px; color: #333; }
+        .back-button { 
+            display: inline-block; padding: 10px 15px; background-color: #555; color: white; 
+            text-decoration: none; border-radius: 5px; margin-bottom: 20px; 
+        }
+        .timer-display { font-size: 60px; font-weight: bold; color: #007bff; margin: 20px 0; }
+        .timer-actions button {
+            padding: 15px 25px; font-size: 18px; border: none; border-radius: 8px; cursor: pointer;
+            margin: 5px; transition: opacity 0.2s;
+        }
+        .start-btn { background-color: #4CAF50; color: white; }
+        .stop-btn { background-color: #f44336; color: white; }
+        .reset-btn { background-color: #ccc; color: #333; }
+
+        /* AI 코치 스타일 */
+        .ai-coach-section {
+            display: flex; align-items: center; background-color: #fff3e0; padding: 15px;
+            border-radius: 8px; margin-bottom: 20px;
+        }
+        .ai-avatar {
+            font-size: 40px; margin-right: 15px; animation: pulse 1s infinite alternate; 
+        }
+        @keyframes pulse {
+            from { transform: scale(1); }
+            to { transform: scale(1.1); }
+        }
+        .ai-message { flex-grow: 1; font-size: 16px; font-weight: bold; color: #d84315; }
+        
+        /* 스트레칭 자세 이미지 영역 */
+        .stretch-images {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #eee;
+        }
+        .stretch-images div {
+            text-align: center;
+            flex: 1;
+            margin: 0 5px;
+        }
+        .stretch-images img {
+            width: 100%;
+            height: auto;
+            max-width: 80px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        .stretch-images p {
+            font-size: 12px;
+            margin-top: 5px;
+        }
+        .routine-item { 
+            margin-bottom: 15px; 
+            padding-bottom: 5px;
+            border-bottom: 1px dotted #eee;
+        }
+        .disease-focus {
+            font-size: 14px;
+            color: #1a73e8; /* 파란색 강조 */
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body onload="generateRoutine()">
+    <script src="auth.js"></script> 
+<script>
+    document.addEventListener('DOMContentLoaded', enforceLogin);
+</script>
+</head>
+<body onload="generateRoutine()">
+
+    <div class="container">
+        
+        <a href="main.html" class="back-button">← 메인으로 돌아가기</a>
+        
+        <div class="header">
+            <h1>🏃‍♀️ AI 루틴 타이머</h1>
+        </div>
+        
+        <div class="ai-coach-section">
+            <div class="ai-avatar">🤖</div> 
+            <div class="ai-message" id="aiMessage"></div> 
+        </div>
+        
+        <div class="panel">
+            <div class="panel-title" id="routineTitle"></div>
+            <div class="disease-focus">🎯 목표 질환: 혈당 및 혈압 관리 (매번 새로운 루틴)</div>
+            
+            <div id="routineContainer">
+                <p>현재 시간에 맞는 루틴이 로드 중입니다...</p>
+            </div>
+            
+        </div>
+
+        <div class="panel" style="text-align: center;">
+            <div class="panel-title">실행 타이머</div>
+            <div id="timerDisplay" class="timer-display">00:00:00</div>
+            
+            <div class="timer-actions">
+                <button class="start-btn" id="startButton">타이머 시작</button>
+                <button class="stop-btn" id="stopButton" disabled>정지</button>
+                <button class="reset-btn" id="resetButton" disabled>재설정</button>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // 타이머 로직 (이전과 동일)
+        let timer;
+        let seconds = 0;
+        let isRunning = false;
+        const timerDisplay = document.getElementById('timerDisplay');
+        const startButton = document.getElementById('startButton');
+        const stopButton = document.getElementById('stopButton');
+        const resetButton = document.getElementById('resetButton');
+        const aiMessage = document.getElementById('aiMessage');
+        const routineContainer = document.getElementById('routineContainer');
+        const routineTitle = document.getElementById('routineTitle');
+
+        function formatTime(secs) {
+            const h = String(Math.floor(secs / 3600)).padStart(2, '0');
+            const m = String(Math.floor((secs % 3600) / 60)).padStart(2, '0');
+            const s = String(secs % 60).padStart(2, '0');
+            return `${h}:${m}:${s}`;
+        }
+
+        function updateTimer() {
+            seconds++;
+            timerDisplay.textContent = formatTime(seconds);
+        }
+
+        function startTimer() {
+            if (!isRunning) {
+                isRunning = true;
+                timer = setInterval(updateTimer, 1000);
+                startButton.disabled = true;
+                stopButton.disabled = false;
+                resetButton.disabled = false;
+                aiMessage.textContent = "🔥 혈당/혈압 관리를 위한 루틴이 시작되었습니다. 꾸준함이 치료의 핵심입니다!";
+            }
+        }
+
+        function stopTimer() {
+            if (isRunning) {
+                isRunning = false;
+                clearInterval(timer);
+                startButton.disabled = false;
+                stopButton.disabled = true;
+                aiMessage.textContent = "👍 오늘의 루틴을 잘 마쳤습니다. 활동 내용을 기록합니다.";
+                alert("루틴을 정지했습니다! 총 활동 시간: " + formatTime(seconds));
+            }
+        }
+
+        function resetTimer() {
+            stopTimer();
+            seconds = 0;
+            timerDisplay.textContent = formatTime(seconds);
+            startButton.disabled = false;
+            resetButton.disabled = true;
+            generateRoutine(); 
+        }
+        
+        /**
+         * 배열을 섞고 원하는 개수만큼 추출하는 함수 (랜덤 선택)
+         * @param {Array} array 원본 배열
+         * @param {number} num 원하는 개수
+         * @returns {Array} 랜덤하게 추출된 요소 배열
+         */
+        function getRandomSubset(array, num) {
+            const shuffled = array.sort(() => 0.5 - Math.random()); // 배열 섞기
+            return shuffled.slice(0, num); // 앞에서부터 num개 추출
+        }
+
+        // 💡 시간 기반 & 질환 기반 루틴 Pool 정의
+        const routinePool = {
+            morning: [ // 5시 ~ 11시 59분: 아침
+                { activity: "혈당/혈압 측정 및 기록 확인", time: "5분", isStretch: false },
+                { activity: "5분 심호흡 명상", time: "5분", isStretch: false },
+                { activity: "10분 가벼운 햇볕 쬐기 걷기", time: "10분", isStretch: false },
+                { activity: "활력 증진 혈액순환 체조", time: "5분", isStretch: true }, // 스트레칭 포함
+                { activity: "공복에 물 한 잔 천천히 마시기", time: "5분", isStretch: false },
+            ],
+            afternoon: [ // 12시 ~ 17시 59분: 점심/오후
+                { activity: "식후 20분 천천히 걷기", time: "20분", isStretch: false },
+                { activity: "10분 짧은 근력 운동 (앉았다 일어서기)", time: "10분", isStretch: false },
+                { activity: "틈새 스트레칭 (목, 어깨 풀어주기)", time: "5분", isStretch: true },
+                { activity: "소금 적은 건강 간식 선택 확인", time: "5분", isStretch: false },
+                { activity: "5분 눈 감고 휴식 (피로 관리)", time: "5분", isStretch: false },
+            ],
+            evening: [ // 18시 ~ 22시 59분: 저녁
+                { activity: "저녁 식단 기록 및 나트륨 점검", time: "5분", isStretch: false },
+                { activity: "20분 저강도 이완 스트레칭", time: "20분", isStretch: true },
+                { activity: "취침 1시간 전 스마트폰 내려놓기", time: "10분", isStretch: false },
+                { activity: "미지근한 물로 족욕 또는 반신욕", time: "10분", isStretch: false },
+                { activity: "취침 전 혈압/혈당 기록 마무리", time: "5분", isStretch: false },
+            ]
+        };
+
+        // 💡 시간 기반 & 질환 기반 루틴 생성 함수
+        function generateRoutine() {
+            const now = new Date();
+            const hour = now.getHours();
+            let currentPool = [];
+            let timeOfDay = '';
+            
+            // 시간대별 풀 선택 및 AI 메시지 설정
+            if (hour >= 5 && hour < 12) {
+                timeOfDay = "아침";
+                currentPool = routinePool.morning;
+                aiMessage.textContent = "🌞 좋은 아침입니다! 혈당 체크와 활력 증진을 위한 AI 루틴을 준비했습니다.";
+            } else if (hour >= 12 && hour < 18) {
+                timeOfDay = "점심/오후";
+                currentPool = routinePool.afternoon;
+                aiMessage.textContent = "💡 점심 식후입니다. 혈당 스파이크를 막고 활력을 되찾는 루틴을 추천합니다.";
+            } else if (hour >= 18 && hour < 23) {
+                timeOfDay = "저녁";
+                currentPool = routinePool.evening;
+                aiMessage.textContent = "🌙 하루를 마무리하는 저녁 루틴입니다. 혈압 안정과 숙면을 준비하세요.";
+            } else { // 23시 ~ 4시 59분: 심야
+                timeOfDay = "심야";
+                currentPool = routinePool.evening; // 심야 루틴은 저녁 루틴 풀에서 대체
+                aiMessage.textContent = "😴 늦은 시간입니다. 수면이 혈당 관리에 중요합니다.";
+            }
+
+            // 랜덤으로 3개의 루틴 선택 (풀이 3개 미만일 경우 전체 선택)
+            const numRoutines = Math.min(3, currentPool.length);
+            const selectedRoutines = getRandomSubset(currentPool, numRoutines);
+            
+            let routineHTML = '';
+            let stretchDetails = ''; // 스트레칭 자세를 위한 HTML 변수
+
+            // 선택된 루틴을 HTML로 변환
+            selectedRoutines.forEach(routine => {
+                routineHTML += `
+                    <div class="routine-item">
+                        <strong>${routine.activity}:</strong> ${routine.time}
+                    </div>
+                `;
+                // 스트레칭 루틴이 선택되면 자세 이미지를 추가
+                if (routine.isStretch && stretchDetails === '') {
+                    stretchDetails = `
+                        <div class="stretch-images">
+                            <div>
+                                <img src="placeholder_neck_stretch.png" alt="목 스트레칭 자세">
+                                <p>목 스트레칭</p>
+                            </div>
+                            <div>
+                                <img src="placeholder_shoulder_stretch.png" alt="어깨 스트레칭 자세">
+                                <p>어깨 돌리기</p>
+                            </div>
+                            <div>
+                                <img src="placeholder_back_stretch.png" alt="허리 스트레칭 자세">
+                                <p>허리 이완</p>
+                            </div>
+                        </div>
+                    `;
+                }
+            });
+
+            // 스트레칭 자세가 있다면 루틴 목록의 맨 위에 추가 (가시성 확보)
+            if (stretchDetails) {
+                 routineHTML = `<div class="routine-item"><strong>오늘의 주요 스트레칭 자세 안내:</strong></div>` + stretchDetails + routineHTML;
+            }
+
+
+            // 제목 업데이트
+            routineTitle.textContent = `${timeOfDay} 맞춤형 AI 관리 루틴`;
+            
+            // HTML 컨테이너에 삽입
+            routineContainer.innerHTML = routineHTML;
+        }
+
+        // 이벤트 리스너 연결
+        startButton.addEventListener('click', startTimer);
+        stopButton.addEventListener('click', stopTimer);
+        resetButton.addEventListener('click', resetTimer);
+    </script>
+
+</body>
+</html>
